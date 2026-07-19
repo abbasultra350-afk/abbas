@@ -5,6 +5,10 @@ import { UserProfile, NotificationItem, ReadReceipt } from "../types";
 import { Send, Users, User, Bell, Clock, CheckCircle2, ChevronDown, ChevronUp, AlertCircle, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
+const API_BASE = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+  ? ""
+  : "https://abbas-n6ls.onrender.com";
+
 interface AdminDashboardProps {
   adminUser: any;
   onLogout: () => void;
@@ -71,7 +75,7 @@ export default function AdminDashboard({ adminUser, onLogout }: AdminDashboardPr
 
   // Fetch backend status
   useEffect(() => {
-    fetch("/api/health")
+    fetch(`${API_BASE}/api/health`)
       .then((res) => res.json())
       .then((data) => {
         setFcmStatus({ loaded: data.firebaseAdminLoaded, message: data.firebaseAdminLoaded ? "جاهز لإرسال الإشعارات الخلفية" : "يعمل بالوضع المحلي / مستمع قاعدة البيانات" });
@@ -149,7 +153,7 @@ export default function AdminDashboard({ adminUser, onLogout }: AdminDashboardPr
       }
 
       // 3. Dispatch to Server FCM Relay API
-      const apiResponse = await fetch("/api/send-fcm", {
+      const apiResponse = await fetch(`${API_BASE}/api/send-fcm`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
