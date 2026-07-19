@@ -12,6 +12,25 @@ const PORT = 3000;
 
 app.use(express.json());
 
+// Enable CORS for Firebase Hosting domains
+app.use((req, res, next) => {
+  const allowedOrigins = [
+    "https://abbas-notifications.web.app",
+    "https://abbas-notifications.firebaseapp.com"
+  ];
+  const origin = req.headers.origin;
+  if (origin && allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  if (req.method === "OPTIONS") {
+    res.sendStatus(200);
+    return;
+  }
+  next();
+});
+
 import fs from "fs";
 
 // Initialize Firebase Admin safely if local config file or env variable is provided
